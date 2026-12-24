@@ -1,0 +1,84 @@
+@model IEnumerable<Trip>
+
+@{
+    ViewData["Title"] = "Polasci operatora";
+}
+
+<div class="section-title d-flex flex-column flex-lg-row justify-content-between gap-3">
+    <div>
+        <h1>Operator panel</h1>
+        <p>Upravljanje linijama, autobusima, polascima i pregled prodatih/reservisanih karata.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-self-lg-start">
+        <a asp-action="Routes" class="btn btn-outline-primary">Linije</a>
+        <a asp-action="Buses" class="btn btn-outline-primary">Autobusi</a>
+        <a asp-action="CreateTrip" class="btn btn-primary">Novi polazak</a>
+    </div>
+</div>
+
+<div class="table-shell">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Linija</th>
+                <th>Datum i vreme</th>
+                <th>Prevoznik</th>
+                <th>Autobus</th>
+                <th>Popunjenost</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var trip in Model)
+            {
+                var activeTickets = trip.Tickets.Count(ticket =>
+                    ticket.Status != TicketStatus.Cancelled && ticket.Status != TicketStatus.Expired);
+                var seatCount = trip.Bus?.SeatCount ?? 0;
+                var percent = seatCount == 0 ? 0 : activeTickets * 100 / seatCount;
+
+                <tr>
+                    <td>
+                        <span class="route-badge">
+                            @trip.RouteLine?.DepartureCity?.Name → @trip.RouteLine?.ArrivalCity?.Name
+                        </span>
+                    </td>
+                    <td>
+                        <strong>@trip.DepartureTime.ToString("dd.MM.yyyy")</strong><br />
+                        <span class="text-muted">@trip.DepartureTime.ToString("HH:mm")</span>
+                    </td>
+                    <td>@trip.Carrier?.Name</td>
+                    <td>@trip.Bus?.RegistrationNumber</td>
+                    <td style="min-width: 160px;">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>@activeTickets / @seatCount</span>
+                            <span>@percent%</span>
+                        </div>
+                        <div class="progress" style="height: 8px; border-radius: 99px;">
+                            <div class="progress-bar" style="width: @percent%"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-pill @(trip.IsActive ? "status-paid" : "status-cancelled")">
+                            @(trip.IsActive ? "Aktivan" : "Neaktivan")
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Tickets" asp-route-tripId="@trip.Id" class="btn btn-sm btn-primary">Karte</a>
+                            <a asp-action="EditTrip" asp-route-id="@trip.Id" class="btn btn-sm btn-outline-primary">Izmeni</a>
+                            <form asp-action="ToggleTrip" method="post">
+                                <input type="hidden" name="id" value="@trip.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    @(trip.IsActive ? "Deaktiviraj" : "Aktiviraj")
+                                </button>
+                            </form>
+                            <form asp-action="DeleteTrip" method="post"><input type="hidden" name="id" value="@trip.Id"/><button class="btn btn-sm btn-outline-danger">Obriši</button></form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

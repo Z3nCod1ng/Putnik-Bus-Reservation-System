@@ -1,0 +1,118 @@
+@{
+    ViewData["Title"] = "Početna";
+}
+
+<section class="home-landing mb-5">
+    <div class="row g-0 align-items-stretch">
+        <div class="col-lg-6">
+            <div class="home-copy-panel h-100">
+                <span class="eyebrow">Studentski projekat · ASP.NET Core MVC</span>
+                <h1>Autobuske karte, polasci i sedišta na jednom mestu.</h1>
+                <p class="lead">
+                    Web aplikacija za rezervaciju karata omogućava putnicima pretragu polazaka,
+                    izbor sedišta i pregled kupljenih karata, dok operatori i administratori upravljaju
+                    linijama, polascima, vozilima i izveštajima.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a asp-controller="Trips" asp-action="Search" class="btn btn-primary btn-lg">
+                        Pogledaj red vožnje
+                    </a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">
+                        Registracija putnika
+                    </a>
+                </div>
+
+                <div class="home-trust-row mt-4">
+                    <div>
+                        <strong>40+</strong>
+                        <span>polazaka</span>
+                    </div>
+                    <div>
+                        <strong>5</strong>
+                        <span>prevoznika</span>
+                    </div>
+                    <div>
+                        <strong>24/7</strong>
+                        <span>online rezervacije</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="home-image-panel h-100">
+                <div class="floating-ticket">
+                    <small>Aktivan polazak</small>
+                    <h4>Beograd → Novi Sad</h4>
+                    <div class="d-flex justify-content-between mt-3">
+                        <span>09:00</span>
+                        <span>Sedište 12</span>
+                        <strong>1.200 RSD</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="section-title text-center mb-4">
+        <h2>Kako sistem funkcioniše</h2>
+        <p>Svaki deo aplikacije ima konkretnu ulogu u procesu rezervacije.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card image-feature-card">
+                <img src="~/images/autobus-stanica.svg" alt="Autobus na stanici" />
+                <div class="p-4">
+                    <h5>Putnik</h5>
+                    <p>Pretražuje polaske, rezerviše sedište, prati status karte i otkazuje rezervaciju u dozvoljenom roku.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card image-feature-card">
+                <img src="~/images/putovanje.svg" alt="Putovanje autobusom" />
+                <div class="p-4">
+                    <h5>Operator</h5>
+                    <p>Upravlja svojim autobusima, rutama i polascima, i vidi rezervacije za svoje linije.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card image-feature-card">
+                <img src="~/images/gradovi.svg" alt="Autobuska stanica" />
+                <div class="p-4">
+                    <h5>Administrator</h5>
+                    <p>Ima najviši nivo pristupa: pregled svih podataka, izveštaje, pravila sistema i brisanje zapisa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="route-highlight-panel">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+            <h2>Primeri relacija u sistemu</h2>
+            <p>
+                Baza sadrži test podatke za gradove, rute, prevoznike, autobuse, polaske i karte,
+                pa aplikacija odmah izgleda kao realan informacioni sistem.
+            </p>
+        </div>
+        <div class="col-lg-7">
+            <div class="route-chip-wrap">
+                <span>Beograd → Novi Sad</span>
+                <span>Beograd → Niš</span>
+                <span>Novi Sad → Subotica</span>
+                <span>Kragujevac → Beograd</span>
+                <span>Čačak → Zlatibor</span>
+                <span>Niš → Beograd</span>
+            </div>
+        </div>
+    </div>
+</section>

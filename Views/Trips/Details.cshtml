@@ -1,0 +1,106 @@
+@model Trip
+
+@{
+    ViewData["Title"] = "Detalji polaska";
+
+    var takenSeats = Model.Tickets
+        .Where(ticket => ticket.Status != TicketStatus.Cancelled && ticket.Status != TicketStatus.Expired)
+        .Select(ticket => ticket.SeatNumber)
+        .ToHashSet();
+
+    var totalSeats = Model.Bus?.SeatCount ?? 0;
+    var availableSeats = totalSeats - takenSeats.Count;
+    var occupancy = totalSeats == 0 ? 0 : (takenSeats.Count * 100 / totalSeats);
+}
+
+<div class="section-title">
+    <h1>@Model.RouteLine?.DepartureCity?.Name → @Model.RouteLine?.ArrivalCity?.Name</h1>
+    <p>Detalji linije, popunjenost autobusa i izbor sedišta za rezervaciju.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="ticket-card p-4 h-100">
+            <div class="d-flex justify-content-between gap-3 align-items-start mb-4">
+                <div>
+                    <span class="eyebrow text-dark border-0 bg-light">Polazak #@Model.Id</span>
+                    <h3 class="fw-bold mb-0">@Model.DepartureTime.ToString("dd.MM.yyyy")</h3>
+                    <p class="text-muted mb-0">u @Model.DepartureTime.ToString("HH:mm") časova</p>
+                </div>
+                <span class="status-pill status-paid">Aktivan</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="mini-stat">
+                        <span>Prevoznik</span>
+                        <strong>@Model.Carrier?.Name</strong>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mini-stat">
+                        <span>Autobus</span>
+                        <strong>@Model.Bus?.RegistrationNumber</strong>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mini-stat">
+                        <span>Trajanje</span>
+                        <strong>@Model.RouteLine?.DurationMinutes min</strong>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="mini-stat">
+                        <span>Cena</span>
+                        <strong>@Model.Price.ToString("N0") RSD</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Popunjenost</strong>
+                    <span>@takenSeats.Count / @totalSeats sedišta</span>
+                </div>
+                <div class="progress" style="height: 12px; border-radius: 99px;">
+                    <div class="progress-bar" style="width: @occupancy%"></div>
+                </div>
+                <p class="text-muted small mt-2 mb-0">Dostupno sedišta: @availableSeats</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="ticket-card p-4 h-100">
+            <h4 class="fw-bold">Mapa sedišta</h4>
+            <p class="text-muted">Crvena sedišta su zauzeta. Klik na slobodno sedište vodi na rezervaciju.</p>
+
+            <div class="seat-map">
+                @for (var seat = 1; seat <= Math.Min(totalSeats, 40); seat++)
+                {
+                    var isTaken = takenSeats.Contains(seat);
+
+                    if (isTaken)
+                    {
+                        <span class="seat-option taken"><span>@seat</span></span>
+                    }
+                    else
+                    {
+                        <a class="seat-option text-decoration-none"
+                           asp-controller="Tickets"
+                           asp-action="Reserve"
+                           asp-route-tripId="@Model.Id"
+                           asp-route-seat="@seat">
+                            <span>@seat</span>
+                        </a>
+                    }
+                }
+            </div>
+
+            @if (totalSeats > 40)
+            {
+                <p class="text-muted small mt-3">Prikazano je prvih 40 sedišta radi preglednosti.</p>
+            }
+        </div>
+    </div>
+</div>

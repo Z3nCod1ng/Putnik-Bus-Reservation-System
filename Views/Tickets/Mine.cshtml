@@ -1,0 +1,90 @@
+@model IEnumerable<Ticket>
+
+@{
+    ViewData["Title"] = "Moje karte";
+}
+
+<div class="section-title d-flex flex-column flex-md-row justify-content-between gap-3">
+    <div>
+        <h1>Moje karte</h1>
+        <p>Pregled rezervacija, plaćenih karata i otkazanih putovanja.</p>
+    </div>
+    <a asp-controller="Trips" asp-action="Search" class="btn btn-primary align-self-md-start">Nova rezervacija</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info app-alert">Još nemaš nijednu rezervaciju.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var ticket in Model)
+        {
+            var statusClass = ticket.Status switch
+            {
+                TicketStatus.Paid => "status-paid",
+                TicketStatus.Confirmed => "status-confirmed",
+                TicketStatus.Cancelled => "status-cancelled",
+                TicketStatus.Expired => "status-expired",
+                _ => "status-reserved"
+            };
+
+            <div class="col-lg-6">
+                <div class="ticket-card p-4 h-100">
+                    <div class="d-flex justify-content-between gap-3 align-items-start">
+                        <div>
+                            <span class="text-muted small fw-bold">@ticket.TicketNumber</span>
+                            <h4 class="fw-bold mb-0">
+                                @ticket.Trip?.RouteLine?.DepartureCity?.Name → @ticket.Trip?.RouteLine?.ArrivalCity?.Name
+                            </h4>
+                        </div>
+                        <span class="status-pill @statusClass">@ticket.Status</span>
+                    </div>
+
+                    <div class="row g-3 mt-3">
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <span>Sedište</span>
+                                <strong>@ticket.SeatNumber</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <span>Putnik</span>
+                                <strong>@ticket.PassengerFullName</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <span>Kreirana</span>
+                                <strong>@ticket.CreatedAt.ToString("dd.MM HH:mm")</strong>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <span>Važi do</span>
+                                <strong>@(ticket.ExpiresAt?.ToString("dd.MM HH:mm") ?? "-")</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (ticket.Status == TicketStatus.Reserved)
+                    {
+                        <div class="d-flex gap-2 mt-4">
+                            <form asp-action="Pay" method="post" class="flex-fill">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button type="submit" class="btn btn-success w-100">Označi kao plaćeno</button>
+                            </form>
+
+                            <form asp-action="Cancel" method="post" class="flex-fill">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button type="submit" class="btn btn-outline-danger w-100">Otkaži</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

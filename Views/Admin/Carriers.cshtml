@@ -1,0 +1,3 @@
+@model IEnumerable<Carrier>
+
+@{ViewData["Title"]="Prevoznici";}<div class="section-title d-flex justify-content-between"><div><h1>Prevoznici</h1><p>Kompletan CRUD prevoznika.</p></div><a asp-action="CreateCarrier" class="btn btn-primary">Novi prevoznik</a></div><div class="table-shell"><table class="table"><thead><tr><th>Naziv</th><th>Telefon</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Name</td><td>@x.Phone</td><td class="text-end"><a asp-action="EditCarrier" asp-route-id="@x.Id" class="btn btn-sm btn-outline-primary">Izmeni</a><form asp-action="DeleteCarrier" method="post" class="d-inline"><input type="hidden" name="id" value="@x.Id"/><button class="btn btn-sm btn-outline-danger">Obriši</button></form></td></tr>}</tbody></table></div>

@@ -1,0 +1,20 @@
+# IDE and build outputs
+.vs/
+.vscode/
+.idea/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# Local configuration and data
+.env
+.env.*
+appsettings.*.json
+*.mdf
+*.ldf
+*.bak
+*.db
+*.pfx
+*.publishsettings

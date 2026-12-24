@@ -1,0 +1,34 @@
+@model LoginVm
+
+@{
+    ViewData["Title"] = "Prijava";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+        <div class="auth-card">
+            <div class="section-title text-center">
+                <h1>Prijava</h1>
+                <p>Prijavite se na svoj korisnički nalog.</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email adresa</label>
+                    <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold">Lozinka</label>
+                    <input asp-for="Password" class="form-control" placeholder="Lozinka" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Prijavi se</button>
+            </form>
+        </div>
+    </div>
+</div>

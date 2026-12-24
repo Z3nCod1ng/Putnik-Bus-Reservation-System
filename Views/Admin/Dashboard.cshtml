@@ -1,0 +1,119 @@
+@{
+    ViewData["Title"] = "Admin kontrolna tabla";
+
+    var rules = ViewBag.Rules as SystemRule ?? new SystemRule();
+    var logs = ViewBag.Logs as IEnumerable<ActivityLog> ?? Enumerable.Empty<ActivityLog>();
+
+    var adminItems = new (string Action, string Title, string Description)[]
+    {
+        ("Users", "Korisnici", "Kreiranje, uloge, deaktivacija i brisanje naloga."),
+        ("Carriers", "Prevoznici", "Kompletan CRUD prevoznika."),
+        ("Cities", "Gradovi", "Upravljanje gradovima i odredištima."),
+        ("Prices", "Cene", "Cenovnik po linijama i periodu važenja."),
+        ("Tickets", "Sve karte", "Pregled, otkazivanje i trajno brisanje."),
+        ("Trips", "Svi polasci", "Globalni pregled svih polazaka."),
+        ("Reports", "Izveštaji", "Prihodi, popularnost i popunjenost.")
+    };
+}
+
+<div class="section-title d-flex justify-content-between flex-wrap gap-3">
+    <div>
+        <h1>Administratorska kontrolna tabla</h1>
+        <p>Potpuna kontrola korisnika, prevoznika, cena, karata, polazaka i pravila sistema.</p>
+    </div>
+
+    <a asp-action="Reports" class="btn btn-primary">Otvori izveštaje</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Prodate karte</span>
+            <strong>@ViewBag.Sold</strong>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Rezervacije</span>
+            <strong>@ViewBag.Reserved</strong>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Korisnici</span>
+            <strong>@ViewBag.UserCount</strong>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <span>Prihod</span>
+            <strong>@ViewBag.Revenue RSD</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    @foreach (var item in adminItems)
+    {
+        <div class="col-md-6 col-xl-4">
+            <a asp-action="@item.Action" class="admin-action-card text-decoration-none p-4">
+                <h5>@item.Title</h5>
+                <p>@item.Description</p>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <form asp-action="UpdateRules" method="post" class="management-card">
+            <h4 class="fw-bold">Pravila sistema</h4>
+
+            <input type="hidden" name="Id" value="@rules.Id" />
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label>Rok otkazivanja (h)</label>
+                    <input name="CancellationDeadlineHours"
+                           value="@rules.CancellationDeadlineHours"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Max rezervacija</label>
+                    <input name="MaxActiveReservationsPerUser"
+                           value="@rules.MaxActiveReservationsPerUser"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Istek (min)</label>
+                    <input name="ReservationExpiryMinutes"
+                           value="@rules.ReservationExpiryMinutes"
+                           class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">Sačuvaj</button>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="management-card">
+            <h4 class="fw-bold">Poslednje aktivnosti</h4>
+
+            @foreach (var log in logs)
+            {
+                <div class="border-bottom py-2">
+                    <strong>@log.Action</strong>
+                    <div class="small text-muted">
+                        @log.Details · @log.CreatedAt.ToString("dd.MM HH:mm")
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

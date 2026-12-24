@@ -1,0 +1,84 @@
+@model SearchTripVm
+
+@{
+    ViewData["Title"] = "Pretraga polazaka";
+}
+
+<div class="schedule-hero mb-4">
+    <div>
+        <span class="eyebrow light">Red vožnje</span>
+        <h1>Pronađi polazak koji ti odgovara.</h1>
+        <p>
+            Izaberi relaciju i datum putovanja. Sistem prikazuje samo aktivne polaske sa slobodnim sedištima.
+        </p>
+    </div>
+</div>
+
+<div class="search-card search-card-raised">
+    <form asp-action="Results" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-3 col-md-6">
+                <label asp-for="DepartureCityId" class="form-label fw-semibold">Polazište</label>
+                <select asp-for="DepartureCityId" asp-items="ViewBag.Cities" class="form-select"></select>
+                <span asp-validation-for="DepartureCityId" class="text-danger small"></span>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label asp-for="ArrivalCityId" class="form-label fw-semibold">Odredište</label>
+                <select asp-for="ArrivalCityId" asp-items="ViewBag.Cities" class="form-select"></select>
+                <span asp-validation-for="ArrivalCityId" class="text-danger small"></span>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label asp-for="Date" class="form-label fw-semibold">Datum putovanja</label>
+                <input asp-for="Date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger small"></span>
+            </div>
+
+            <div class="col-lg-3 col-md-6 d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Pretraži polaske</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-lg-4">
+        <a asp-controller="Trips" asp-action="Search" class="process-card text-decoration-none">
+            <img src="~/images/putovanje.svg" alt="Autobus na putu" />
+            <div>
+                <span>1. Pretraga</span>
+                <h5>Izaberi relaciju i datum</h5>
+                <p>Pretraga koristi stvarne polaske iz baze i prikazuje samo aktivne linije.</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="process-card">
+            <img src="~/images/autobus-stanica.svg" alt="Unutrašnjost autobusa" />
+            <div>
+                <span>2. Sedište</span>
+                <h5>Rezerviši slobodno mesto</h5>
+                <p>Sistem automatski blokira zauzeta sedišta i ne dozvoljava duple rezervacije.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <a asp-controller="Tickets" asp-action="Mine" class="process-card text-decoration-none">
+            <img src="~/images/gradovi.svg" alt="Autobuska stanica" />
+            <div>
+                <span>3. Karte</span>
+                <h5>Prati status karte</h5>
+                <p>U delu Moje karte vidiš da li je karta rezervisana, plaćena, potvrđena ili otkazana.</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

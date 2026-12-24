@@ -1,0 +1,12 @@
+@model RegisterVm
+@{ViewData["Title"]="Registracija";}
+<div class="row justify-content-center"><div class="col-lg-6 col-md-8"><div class="auth-card"><div class="section-title text-center"><h1>Registracija putnika</h1><p>Kreirajte nalog i rezervišite karte.</p></div>
+<form asp-action="Register" method="post"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="FullName" class="form-label fw-semibold">Ime i prezime</label><input asp-for="FullName" class="form-control"/><span asp-validation-for="FullName" class="text-danger small"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label fw-semibold">Email</label><input asp-for="Email" class="form-control"/><span asp-validation-for="Email" class="text-danger small"></span></div>
+<div class="mb-3"><label asp-for="Password" class="form-label fw-semibold">Lozinka</label><input asp-for="Password" class="form-control"/><span asp-validation-for="Password" class="text-danger small"></span></div>
+<div class="mb-4"><label asp-for="ConfirmPassword" class="form-label fw-semibold">Potvrda lozinke</label><input asp-for="ConfirmPassword" class="form-control"/><span asp-validation-for="ConfirmPassword" class="text-danger small"></span></div>
+<button class="btn btn-success w-100 btn-lg">Registruj se</button></form><div class="text-center mt-3">Već imate nalog? <a asp-action="Login">Prijavite se</a></div></div></div></div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

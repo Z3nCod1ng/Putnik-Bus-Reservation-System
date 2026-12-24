@@ -1,0 +1,64 @@
+@model IEnumerable<Trip>
+
+@{
+    ViewData["Title"] = "Rezultati pretrage";
+}
+
+<div class="section-title d-flex flex-column flex-md-row justify-content-between gap-3">
+    <div>
+        <h1>Dostupni polasci</h1>
+        <p>Pregled cene, prevoznika, vremena polaska i broja sedišta.</p>
+    </div>
+    <a asp-action="Search" class="btn btn-outline-primary align-self-md-start">Nova pretraga</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info app-alert">
+        Nema polazaka za izabranu relaciju i datum. Pokušaj drugu relaciju ili drugi datum.
+    </div>
+}
+else
+{
+    <div class="table-shell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Linija</th>
+                    <th>Polazak</th>
+                    <th>Prevoznik</th>
+                    <th>Trajanje</th>
+                    <th>Cena</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var trip in Model)
+                {
+                    <tr>
+                        <td>
+                            <span class="route-badge">
+                                @trip.RouteLine?.DepartureCity?.Name → @trip.RouteLine?.ArrivalCity?.Name
+                            </span>
+                        </td>
+                        <td>
+                            <strong>@trip.DepartureTime.ToString("dd.MM.yyyy")</strong><br />
+                            <span class="text-muted">@trip.DepartureTime.ToString("HH:mm")</span>
+                        </td>
+                        <td>@trip.Carrier?.Name</td>
+                        <td>@trip.RouteLine?.DurationMinutes min</td>
+                        <td><strong>@trip.Price.ToString("N0") RSD</strong></td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-primary"
+                               asp-action="Details"
+                               asp-route-id="@trip.Id">
+                                Detalji i sedišta
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
